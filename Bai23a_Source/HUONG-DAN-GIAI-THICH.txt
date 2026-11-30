@@ -1,0 +1,147 @@
+BÀI TẬP 23a - GAME KIỂM TRA TỐC ĐỘ PHẢN XẠ CLICK CHUỘT
+Sinh viên: Huỳnh Thanh Đức
+Mã sinh viên: 241A010770
+
+I. CẤU TRÚC THƯ MỤC
+- index.html: Tạo cấu trúc nội dung, tiêu đề, bảng điểm, đồng hồ, sân chơi và các nút.
+- style.css: Định dạng màu sắc, kích thước, bố cục và hiệu ứng của trang web.
+- script.js: Điều khiển trò chơi, vị trí mục tiêu, điểm số, đồng hồ và các nút chức năng.
+- 241A010770bt23a.html: Bản HTML có tên đúng theo yêu cầu lưu bài; nội dung giống index.html để có thể mở trực tiếp.
+
+II. GIẢI THÍCH CÁC LỆNH HTML (index.html)
+1. <!DOCTYPE html>: Khai báo tài liệu sử dụng chuẩn HTML5.
+2. <html lang="vi">: Mở tài liệu HTML và khai báo ngôn ngữ là tiếng Việt.
+3. <head>: Chứa thông tin cấu hình và tài nguyên của trang.
+4. <meta charset="UTF-8">: Chọn bảng mã UTF-8 để hiển thị tiếng Việt.
+5. <meta name="viewport" ...>: Giúp trang hiển thị phù hợp với chiều rộng màn hình thiết bị.
+6. <meta name="description" ...>: Cung cấp mô tả ngắn cho trang web.
+7. <title>...</title>: Đặt tiêu đề hiển thị trên tab trình duyệt.
+8. <link rel="stylesheet" href="style.css">: Kết nối tệp CSS bên ngoài để định dạng giao diện.
+9. <script src="script.js" defer></script>: Kết nối tệp JavaScript; defer yêu cầu trình duyệt chạy script sau khi phân tích HTML.
+10. <body>: Chứa nội dung người dùng nhìn thấy trên trang.
+11. <main>: Đánh dấu nội dung chính của trang.
+12. <header>: Chứa phần tiêu đề, họ tên và mã sinh viên.
+13. <section>: Gom các phần tử liên quan thành một khu vực trò chơi.
+14. <div>: Tạo một khối để nhóm nội dung và áp dụng CSS.
+15. <span>: Nhóm một đoạn nội dung ngắn nằm trong dòng.
+16. <label for="durationInput">: Tạo nhãn cho ô nhập thời gian; thuộc tính for liên kết với id của input.
+17. <input type="number">: Tạo ô nhập kiểu số để người chơi tùy chọn thời lượng.
+18. min, max, step, value: Lần lượt chỉ định giá trị nhỏ nhất, lớn nhất, bước tăng và giá trị ban đầu.
+19. <button>: Tạo nút có thể bấm để bắt đầu, đổi màu nền hoặc xem thông tin người chơi.
+20. id: Đặt tên duy nhất cho phần tử để JavaScript tìm và thao tác.
+21. class: Gán tên nhóm để CSS định dạng nhiều phần tử cùng kiểu.
+22. aria-label, aria-live, aria-expanded: Cung cấp thông tin hỗ trợ người dùng sử dụng trình đọc màn hình.
+23. hidden: Ẩn phần tử cho đến khi JavaScript bỏ thuộc tính này.
+24. disabled: Vô hiệu hóa nút hoặc ô nhập, không cho người dùng thao tác.
+25. <ol> và <li>: Tạo danh sách hướng dẫn có đánh số.
+26. <footer>: Tạo chân trang, hiển thị tên và mã sinh viên.
+
+III. GIẢI THÍCH CÁC LỆNH CSS (style.css)
+1. :root: Khai báo biến CSS dùng chung cho toàn trang.
+2. --ten-bien: Khai báo biến CSS; có thể lấy giá trị bằng hàm var().
+3. *: Bộ chọn tất cả phần tử HTML.
+4. box-sizing: border-box: Tính cả padding và border vào tổng chiều rộng/chiều cao phần tử.
+5. body: Bộ chọn phần thân trang.
+6. margin: Khoảng cách bên ngoài phần tử; margin: 0 là bỏ lề mặc định.
+7. padding: Khoảng đệm bên trong phần tử.
+8. min-height: Chiều cao tối thiểu của phần tử.
+9. font-family: Chọn phông chữ.
+10. color: Chọn màu chữ.
+11. background / background-color: Thiết lập nền hoặc màu nền.
+12. radial-gradient(): Tạo nền chuyển màu dạng tỏa tròn.
+13. width, height: Đặt chiều rộng và chiều cao.
+14. min(): Chọn giá trị nhỏ hơn giữa các giá trị được đưa vào hàm.
+15. max(): Chọn giá trị lớn hơn giữa các giá trị được đưa vào hàm.
+16. clamp(): Giới hạn giá trị trong khoảng nhỏ nhất và lớn nhất, thường dùng cho cỡ chữ co giãn.
+17. margin: 0 auto: Căn giữa khối theo chiều ngang khi khối có chiều rộng xác định.
+18. text-align: Căn nội dung chữ trái, phải hoặc giữa.
+19. display: inline-block: Phần tử nằm cùng dòng nhưng vẫn nhận được width, height và padding.
+20. display: grid: Bật bố cục dạng lưới.
+21. grid-template-columns: Khai báo số cột và kích thước các cột của lưới.
+22. repeat(2, minmax(0, 1fr)): Tạo hai cột bằng nhau và cho phép co nhỏ khi cần.
+23. display: flex: Bật bố cục linh hoạt Flexbox.
+24. flex-direction: Chọn hướng xếp phần tử theo hàng hoặc cột.
+25. align-items: Căn phần tử theo trục phụ của Flexbox.
+26. justify-content: Căn phần tử theo trục chính của Flexbox.
+27. flex-wrap: Cho phép các phần tử tự xuống hàng khi không đủ chỗ.
+28. gap: Khoảng cách giữa các phần tử trong Grid hoặc Flexbox.
+29. border: Thiết lập đường viền; 1px là độ dày 1 pixel.
+30. border-radius: Bo tròn góc phần tử; 50% thường tạo hình tròn.
+31. box-shadow: Tạo bóng đổ bên ngoài hoặc bên trong phần tử.
+32. inset: 0: Đặt đồng thời top, right, bottom và left bằng 0.
+33. overflow: hidden: Ẩn phần nội dung tràn khỏi khung.
+34. overflow-x: auto: Chỉ hiện thanh cuộn ngang khi nội dung rộng hơn vùng chứa.
+35. position: relative: Tạo mốc định vị cho phần tử con có position: absolute.
+36. position: absolute: Định vị phần tử theo phần tử cha gần nhất có position khác static.
+37. top và left: Xác định khoảng cách từ cạnh trên và cạnh trái.
+38. z-index: Điều khiển thứ tự lớp hiển thị; số lớn hơn nằm phía trên.
+39. transform: translate(-50%, -50%): Dịch phần tử ngược 50% kích thước của chính nó để căn tâm vào tọa độ.
+40. cursor: pointer: Hiện con trỏ hình bàn tay khi rê lên phần tử có thể bấm.
+41. transition: Tạo hiệu ứng thay đổi thuộc tính mượt mà theo thời gian.
+42. :hover: Áp dụng định dạng khi rê chuột lên phần tử.
+43. :disabled: Áp dụng định dạng cho nút đang bị vô hiệu hóa.
+44. :focus: Áp dụng định dạng khi phần tử đang được chọn hoặc nhận thao tác bàn phím.
+45. @media (max-width: 650px): Áp dụng CSS riêng khi màn hình có chiều rộng tối đa 650px.
+46. @media (prefers-reduced-motion: reduce): Tôn trọng cài đặt giảm hiệu ứng chuyển động của người dùng.
+47. !important không được sử dụng trong bài này; ưu tiên viết bộ chọn rõ ràng để dễ bảo trì.
+
+IV. GIẢI THÍCH CÁC LỆNH JAVASCRIPT (script.js)
+1. 'use strict': Bật chế độ nghiêm ngặt, giúp phát hiện một số lỗi lập trình phổ biến.
+2. const: Khai báo biến không gán lại tham chiếu sau khi đã tạo.
+3. let: Khai báo biến có thể thay đổi giá trị.
+4. document.getElementById('id'): Tìm phần tử HTML có id tương ứng.
+5. function tenHam() {...}: Khai báo một hàm để gom các lệnh thực hiện một nhiệm vụ.
+6. return: Trả kết quả từ hàm hoặc dừng hàm tại vị trí đó.
+7. if (...): Chạy khối lệnh khi điều kiện đúng.
+8. if (...) {...} else {...}: Chọn một trong hai nhánh lệnh tùy theo điều kiện.
+9. Number(value): Chuyển giá trị thành kiểu số.
+10. Number.isInteger(value): Kiểm tra giá trị có phải số nguyên hay không.
+11. Math.random(): Sinh số thập phân ngẫu nhiên từ 0 đến nhỏ hơn 1.
+12. Math.floor(value): Làm tròn xuống số nguyên gần nhất.
+13. Math.ceil(value): Làm tròn lên số nguyên gần nhất.
+14. Date.now(): Lấy thời điểm hiện tại theo mili giây.
+15. String(value): Chuyển giá trị thành chuỗi ký tự.
+16. `${value}px`: Cú pháp template literal để ghép giá trị vào chuỗi; px là đơn vị pixel.
+17. element.style.left / element.style.top: Thay đổi vị trí ngang/dọc của phần tử bằng CSS.
+18. element.style.setProperty(name, value): Thay đổi một thuộc tính CSS, ở đây dùng để đổi màu nền sân.
+19. element.textContent: Đọc hoặc thay đổi nội dung chữ bên trong phần tử.
+20. element.innerHTML: Thay đổi nội dung HTML bên trong phần tử. Bài này chỉ chèn thông tin họ tên/mã cố định.
+21. element.hidden: Bật/tắt trạng thái ẩn phần tử.
+22. element.disabled: Bật/tắt trạng thái cho phép thao tác với nút hoặc ô nhập.
+23. element.setAttribute(name, value): Thêm hoặc cập nhật thuộc tính HTML.
+24. element.removeAttribute(name): Xóa thuộc tính HTML.
+25. element.focus(): Chuyển tiêu điểm bàn phím đến phần tử.
+26. addEventListener('click', ham): Lắng nghe sự kiện click và gọi hàm khi người dùng bấm.
+27. setInterval(ham, 1000): Gọi lặp lại một hàm theo chu kỳ 1000 mili giây, tức 1 giây.
+28. clearInterval(id): Dừng bộ hẹn giờ được tạo bởi setInterval.
+29. window.addEventListener('pagehide', ham): Gọi hàm khi trang chuẩn bị bị ẩn hoặc rời khỏi trình duyệt.
+30. Array: Danh sách nhiều giá trị; danh sách backgroundThemes chứa các chủ đề màu nền.
+31. [index]: Lấy phần tử của mảng theo vị trí, vị trí đầu tiên là 0.
+32. while (condition): Lặp lại khối lệnh khi điều kiện còn đúng.
+33. null: Đại diện cho giá trị rỗng/chưa có bộ hẹn giờ.
+34. true và false: Hai giá trị logic đúng và sai.
+35. += 1: Cộng thêm 1 vào biến; ở đây dùng để tăng điểm khi bấm trúng mục tiêu.
+36. Math.max(0, value): Lấy giá trị lớn hơn giữa 0 và value, bảo đảm thời gian không âm.
+37. setInterval(updateCountdown, 100): Cập nhật đồng hồ thường xuyên; thời gian còn lại được tính bằng Date.now() nên không phụ thuộc hoàn toàn vào số lần gọi interval.
+38. endTime = Date.now() + duration * 1000: Tính thời điểm kết thúc bằng cách đổi số giây sang mili giây.
+39. target.addEventListener('click', ...): Chỉ cộng điểm khi người dùng bấm vào đúng mục tiêu.
+40. isPlaying: Biến trạng thái quan trọng; khi false, hàm di chuyển và sự kiện bấm mục tiêu không được thực hiện.
+
+V. NGUYÊN LÝ HOẠT ĐỘNG
+1. Khi nhấn Bắt đầu, chương trình kiểm tra thời gian nhập vào trong khoảng 5–300 giây.
+2. Điểm được đặt về 0; thời điểm kết thúc được tính từ giờ hệ thống.
+3. Mục tiêu xuất hiện trong sân 600 x 400 pixel; vị trí được chọn ngẫu nhiên và không vượt khỏi mép sân.
+4. Mỗi lần bấm đúng mục tiêu, điểm tăng 1 và mục tiêu chuyển vị trí ngay.
+5. Ngoài việc đổi vị trí khi bị bấm, mục tiêu cũng tự chuyển vị trí sau mỗi 1 giây.
+6. Đồng hồ cập nhật theo thời gian thực. Khi thời gian còn lại bằng 0, hàm finishGame() được gọi.
+7. Hàm finishGame() đặt isPlaying = false, dừng các bộ hẹn giờ, ẩn và vô hiệu hóa mục tiêu, sau đó hiển thị tổng điểm.
+8. Nút Đổi màu nền chọn ngẫu nhiên một màu trong danh sách và không lặp lại đúng màu liền trước.
+9. Nút Người chơi bật/tắt thông tin Huỳnh Thanh Đức và mã sinh viên 241A010770.
+
+VI. CÁCH CHẠY VÀ DEPLOY
+- Mở index.html bằng trình duyệt để chạy thử trực tiếp.
+- Ba tệp index.html, style.css và script.js phải nằm cùng một thư mục.
+- Khi deploy Netlify, kéo thả thư mục chứa index.html hoặc tải các tệp trong thư mục lên repository GitHub.
+- Publish directory nếu hỏi thì chọn thư mục gốc (.) vì index.html nằm ở thư mục gốc.
+
+Sinh viên: Huỳnh Thanh Đức - 241A010770

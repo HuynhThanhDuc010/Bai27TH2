@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Ảnh đại diện tạm thời Huỳnh Thanh Đức</title>
+  <desc id="desc">Hình tròn xanh navy với chữ HD cách điệu ở giữa.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#10245a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="304" height="304" rx="152" fill="#eff6ff"/>
+  <circle cx="160" cy="160" r="133" fill="url(#bg)"/>
+  <circle cx="160" cy="160" r="112" fill="none" stroke="#93c5fd" stroke-width="2" opacity=".65"/>
+  <text x="160" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-6" fill="#fff">HD</text>
+  <text x="160" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#bfdbfe">STUDENT</text>
+</svg>

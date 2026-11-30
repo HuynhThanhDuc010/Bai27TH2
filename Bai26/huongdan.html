@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hướng dẫn và mô tả Game kiểm tra tốc độ phản xạ click chuột - Bài tập 26.">
+  <title>Hướng dẫn trò chơi | Bài tập 26</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <main class="site-shell">
+    <nav class="site-topbar" aria-label="Điều hướng">
+      <span class="brand">BÀI TẬP 26 · HƯỚNG DẪN</span>
+      <a class="top-link" href="trangchu.html">← Trang chủ</a>
+    </nav>
+
+    <article class="content-card">
+      <p class="section-eyebrow">MÔ TẢ VÀ CÁCH SỬ DỤNG</p>
+      <h1>Game kiểm tra tốc độ phản xạ click chuột</h1>
+      <p>Người chơi cần bấm vào mục tiêu hình tròn xuất hiện ngẫu nhiên trong sân. Mỗi lần bấm trúng được cộng một điểm. Mục tiêu cũng tự động đổi vị trí theo tốc độ của cấp độ hiện tại.</p>
+
+      <h2>1. Ba cấp độ</h2>
+      <p>Mỗi cấp độ có mốc điểm quy ước là 15. Khi người chơi đạt hơn 2/3 mốc này, tức từ 11 điểm, trò chơi sẽ chuyển sang cấp độ kế tiếp.</p>
+      <div class="level-cards">
+        <div class="level-card"><strong>Level 1 · Chậm</strong><span>Mục tiêu tự đổi vị trí sau mỗi 1.400 mili giây.</span></div>
+        <div class="level-card"><strong>Level 2 · Trung bình</strong><span>Mục tiêu tự đổi vị trí sau mỗi 900 mili giây.</span></div>
+        <div class="level-card"><strong>Level 3 · Nhanh</strong><span>Mục tiêu tự đổi vị trí sau mỗi 520 mili giây.</span></div>
+      </div>
+      <p>Khi đạt mốc 11 điểm ở Level 3, người chơi đã hoàn thành mục tiêu hơn 2/3 của cấp độ cuối. Các lần bấm tiếp theo tiếp tục được tính là điểm thưởng cho đến khi hết giờ.</p>
+
+      <h2>2. Thời gian chơi</h2>
+      <ol>
+        <li>Nhập thời gian từ 5 đến 300 giây.</li>
+        <li>Nhập tên người chơi. Nếu để trống, trò chơi sử dụng tên Huỳnh Thanh Đức.</li>
+        <li>Nhấn <strong>Bắt đầu trò chơi</strong> để bắt đầu đếm ngược.</li>
+        <li>Khi thời gian về 0, mục tiêu bị ẩn và khóa; kết quả tổng điểm được hiển thị.</li>
+      </ol>
+
+      <h2>3. Các nút chức năng</h2>
+      <ul>
+        <li><strong>Đổi màu nền ngẫu nhiên:</strong> chọn một màu nền khác cho sân chơi.</li>
+        <li><strong>Người chơi:</strong> hiển thị họ tên và mã sinh viên của người thực hiện bài tập.</li>
+        <li><strong>Chơi lại:</strong> bắt đầu lượt mới với thời lượng và tên đang nhập.</li>
+      </ul>
+
+      <h2>4. Bảng xếp hạng Top 5</h2>
+      <p>Sau khi kết thúc lượt chơi, chương trình lưu tên người chơi, mã sinh viên, tổng điểm và cấp độ cao nhất. Bảng xếp hạng sắp xếp theo điểm giảm dần và chỉ giữ tối đa năm tên người chơi có thành tích tốt nhất. Mỗi tên giữ lại thành tích cao nhất.</p>
+      <div class="notice"><strong>Lưu ý:</strong> Dữ liệu Top 5 được lưu bằng LocalStorage trên trình duyệt hiện tại. Dữ liệu không tự đồng bộ sang thiết bị hoặc trình duyệt khác; khi xóa dữ liệu trình duyệt, bảng xếp hạng cũng có thể bị xóa.</div>
+
+      <h2>5. Cách chạy và triển khai</h2>
+      <ol>
+        <li>Giải nén toàn bộ thư mục bài tập.</li>
+        <li>Mở <strong>trangchu.html</strong> hoặc <strong>index.html</strong> bằng trình duyệt để xem trang chủ.</li>
+        <li>Để triển khai Netlify, tải toàn bộ nội dung thư mục lên Netlify Drop. Không chỉ tải riêng file HTML vì trang cần các tệp CSS, JavaScript và ảnh đi kèm.</li>
+      </ol>
+
+      <a class="back-link" href="241A010770bt26.html">← Quay lại trò chơi Bài 26</a>
+    </article>
+    <footer class="site-footer">HUỲNH THANH ĐỨC · 241A010770</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+BAO CAO KIEM THU - BAI TAP 27
+MSSV: 241A010770
+
+1. KIEM TRA MA NGUON
+- node --check app.js: PASS
+- node --check netlify/functions/judge.js: PASS
+- npm run build: PASS
+- unzip -t 241A010770bt27.zip: PASS
+
+2. KIEM TRA DU LIEU
+- 8 chuong hoc.
+- Moi chuong co it nhat 4 phan noi dung va 4 bai tap theo cap do.
+- 12 bai tap mau.
+- Moi bai tap co dung 5 bo test.
+- 4 muc do: De, Trung binh, Kho, Nang cao.
+
+3. KIEM THU JAVA
+- Da bien dich va chay 12 loi giai mau bang javac/java.
+- 5 test/bai x 12 bai = 60 luot test.
+- Ket qua: 60/60 test dung.
+
+4. KIEM THU NETLIFY FUNCTION
+- Mo phong action=create va action=poll bang phan hoi Judge0 gia lap.
+- Kiem tra token, trang thai Accepted va so sanh output: PASS.
+- Chua chay kiem thu tich hop voi mot tai khoan/instance Judge0 that.
+
+5. KIEM THU RENDER
+- Smoke test render cac view: Tong quan, Ly thuyet, Ngan hang bai tap, Sinh vien, Giang vien, Ket qua: PASS.
+- Chua kiem thu truc tiep tren thiet bi di dong/trinh duyet cua nguoi dung. Can kiem tra lai sau khi deploy.
+
+6. GIOI HAN CAN BIET
+- LocalStorage khong dong bo du lieu giua cac thiet bi/trinh duyet khac nhau.
+- Dang nhap giang vien la demo frontend, khong thay the xac thuc an toan phia server.
+- Cham Java that can Netlify Function duoc deploy va Judge0 endpoint hoat dong. Neu chi deploy tep tinh, su dung che do nhap output de doi chieu.

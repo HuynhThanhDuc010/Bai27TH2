@@ -1,0 +1,11 @@
+{
+  "name": "java-learning-lab-241a010770",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bai tap 27 - Website ho tro day hoc lap trinh Java",
+  "scripts": {
+    "build": "node scripts/validate.js",
+    "dev": "npx netlify-cli dev",
+    "deploy": "npx netlify-cli deploy --prod"
+  }
+}

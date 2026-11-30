@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt chính xác. -->
+  <meta charset="UTF-8">
+  <!-- Giúp giao diện co giãn phù hợp với màn hình điện thoại và máy tính. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Mô tả ngắn về nội dung trang web. -->
+  <meta name="description" content="Game kiểm tra tốc độ phản xạ click chuột - Bài tập 23a.">
+  <!-- Tiêu đề hiển thị trên tab trình duyệt. -->
+  <title>Bài tập 23a – Game kiểm tra tốc độ | Huỳnh Thanh Đức</title>
+  <!-- Nạp tệp CSS bên ngoài để tách phần trình bày khỏi HTML. -->
+  <link rel="stylesheet" href="style23a.css">
+  <!-- Nạp tệp JavaScript bên ngoài; defer giúp chạy mã sau khi HTML được phân tích. -->
+  <script src="script23a.js" defer></script>
+</head>
+<body>
+  <!-- Khung bao toàn bộ nội dung và giới hạn chiều rộng trang. -->
+  <main class="page">
+    <!-- Phần tiêu đề ghi tên sinh viên và tên bài thực hành. -->
+    <header class="heading">
+      <p class="eyebrow">BÀI TẬP 23a · JAVASCRIPT</p>
+      <h1>Huỳnh Thanh Đức</h1>
+      <p class="student-id">241A010770</p>
+      <p class="subtitle">Game kiểm tra tốc độ phản xạ click chuột</p>
+    </header>
+
+    <!-- Thẻ chính chứa các thông số và khu vực chơi. -->
+    <section class="game-card" aria-label="Trò chơi kiểm tra tốc độ click chuột">
+      <!-- Hai ô thống kê điểm số và thời gian còn lại. -->
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Điểm hiện tại</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Thời gian còn lại</span>
+          <span class="stat-value"><span id="time">30</span><small>giây</small></span>
+        </div>
+      </div>
+
+      <!-- Khu vực cho phép mục tiêu xuất hiện tại vị trí ngẫu nhiên. -->
+      <div class="arena-wrap">
+        <div id="arena" role="group" aria-label="Khu vực chơi kích thước 600 x 400 pixel">
+          <!-- Nút tròn là mục tiêu; JavaScript thay đổi tọa độ left và top. -->
+          <button id="target" type="button" aria-label="Mục tiêu - bấm để ghi điểm" disabled></button>
+          <!-- Thông báo nằm giữa sân khi trò chơi chưa bắt đầu hoặc đã kết thúc. -->
+          <div id="arenaMessage" class="arena-message">
+            <span class="message-icon" aria-hidden="true">🎯</span>
+            <strong>Sẵn sàng thử phản xạ?</strong>
+            <span>Nhấn “Bắt đầu trò chơi” để bắt đầu.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khu vực chọn thời lượng và các nút chức năng của bài 23a. -->
+      <div class="settings-row">
+        <label class="duration-control" for="durationInput">
+          <span>Thời gian chơi</span>
+          <span class="input-with-unit">
+            <input id="durationInput" type="number" min="5" max="300" step="1" value="30" inputmode="numeric">
+            <span>giây</span>
+          </span>
+        </label>
+        <p class="duration-hint">Chọn từ 5 đến 300 giây trước khi bắt đầu.</p>
+      </div>
+
+      <!-- Các nút bắt đầu, đổi màu nền và xem mã sinh viên. -->
+      <div class="button-row">
+        <button id="startBtn" class="button button-primary" type="button">▶ Bắt đầu trò chơi</button>
+        <button id="changeBgBtn" class="button button-secondary" type="button">🎨 Đổi màu nền</button>
+        <button id="playerBtn" class="button button-light" type="button" aria-expanded="false">👤 Người chơi</button>
+      </div>
+
+      <!-- Các thông báo ngắn được JavaScript cập nhật khi người chơi thao tác. -->
+      <p id="status" class="status" aria-live="polite">Bạn có 30 giây để bấm trúng mục tiêu càng nhiều càng tốt.</p>
+      <p id="playerInfo" class="player-info" hidden aria-live="polite">Mã sinh viên: <strong>241A010770</strong> · Huỳnh Thanh Đức</p>
+
+      <!-- Bảng tổng kết chỉ hiện khi đồng hồ về 0. -->
+      <div id="result" class="result" role="status" aria-live="polite" hidden>
+        <span class="result-icon" aria-hidden="true">🏆</span>
+        <div>
+          <strong>Đã hết giờ!</strong>
+          <p>Bạn đạt <b id="finalScore">0</b> điểm.</p>
+        </div>
+      </div>
+
+      <!-- Hướng dẫn để người chơi biết cách sử dụng trò chơi. -->
+      <div class="instructions">
+        <h2>Hướng dẫn chơi</h2>
+        <ol>
+          <li>Chọn thời gian đếm ngược, mặc định là 30 giây.</li>
+          <li>Nhấn <strong>Bắt đầu trò chơi</strong> để mục tiêu xuất hiện.</li>
+          <li>Bấm trúng hình tròn để cộng 1 điểm; mục tiêu sẽ chuyển vị trí ngay lập tức.</li>
+          <li>Dùng nút <strong>Đổi màu nền</strong> để chọn ngẫu nhiên màu nền sân chơi.</li>
+          <li>Nhấn <strong>Người chơi</strong> để xem họ tên và mã sinh viên.</li>
+          <li>Khi hết giờ, trò chơi khóa mục tiêu và hiển thị tổng điểm.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Chân trang ghi thông tin sinh viên. -->
+    <footer>HUỲNH THANH ĐỨC · 241A010770 · BÀI TẬP 23a</footer>
+  </main>
+</body>
+</html>
